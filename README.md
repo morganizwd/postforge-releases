@@ -1,2 +1,2 @@
 # postforge-releases
-Windows portable releases of PostForge
+Windows & MacOS portable releases of PostForge

@@ -6,15 +6,15 @@ PostForge помогает заранее разложить готовые ви
 
 > **Когда можно выключить компьютер?** Когда у всех нужных роликов в очереди появится **«Запланировано»**. Это значит, что площадка приняла расписание. Зрители увидят ролик позже, в назначенное время, если он пройдёт проверки площадки.
 
-**[Скачать для Windows x64](https://github.com/morganizwd/postforge-releases/releases/latest/download/PostForge-Windows-x64-Portable.zip)** · **[Mac с чипом Apple](https://github.com/morganizwd/postforge-releases/releases/latest/download/PostForge-macOS-arm64-Portable.zip)** · **[Mac с Intel](https://github.com/morganizwd/postforge-releases/releases/latest/download/PostForge-macOS-x64-Portable.zip)** · [Все версии](https://github.com/morganizwd/postforge-releases/releases)
+**[Скачать для Windows x64](https://github.com/morganizwd/postforge-releases/releases/latest/download/PostForge-Windows-x64-Portable.zip)** · **[Linux x64](https://github.com/morganizwd/postforge-releases/releases/latest/download/PostForge-Linux-x64.AppImage)** · **[Mac с чипом Apple](https://github.com/morganizwd/postforge-releases/releases/download/v0.1.12/PostForge-macOS-arm64-Portable.zip)** · **[Mac с Intel](https://github.com/morganizwd/postforge-releases/releases/download/v0.1.12/PostForge-macOS-x64-Portable.zip)** · [Все версии](https://github.com/morganizwd/postforge-releases/releases)
 
-Руководство для PostForge 0.1.12. Снимки экрана сделаны в Windows. Названия аккаунтов и роликов в примерах вымышлены.
+Версия для Windows и Linux — 0.1.13, для macOS — 0.1.12. Снимки экрана сделаны в Windows. Названия аккаунтов и роликов в примерах вымышлены.
 
 ## Первая публикация за 7 шагов
 
 Для первого раза возьмите один короткий ролик в формате MP4, MOV или M4V и один аккаунт. Выберите время, на которое действительно хотите поставить видео. Отправка настоящая.
 
-1. Скачайте архив для своего компьютера и распакуйте его целиком в отдельную папку. Откройте **PostForge.exe** на Windows или **PostForge.app** на Mac.
+1. На Windows и Mac распакуйте архив целиком в отдельную папку и откройте **PostForge.exe** или **PostForge.app**. На Linux запустите [AppImage](#linux).
 2. В разделе **«Лицензия»** вставьте полученный ключ и нажмите **«Активировать»**.
 3. В разделе **«Аккаунты»** нажмите **«Подключить первый аккаунт»**. Выберите площадку, войдите в открывшемся окне и дождитесь, пока аккаунт появится в списке.
 4. Нажмите **«Создать план»** слева вверху. Отметьте аккаунт → **«Далее»** → **«С компьютера»**. Выберите видео и перейдите к расписанию.
@@ -61,6 +61,20 @@ PostForge помогает заранее разложить готовые ви
 Распакуйте архив, переместите `PostForge.app` в постоянную папку и откройте его через Finder. Сборки для Mac тестовые и не прошли нотарификацию Apple. Из-за этого macOS может предупредить о приложении или заблокировать запуск. Обновления устанавливаются вручную.
 
 </details>
+
+<a id="linux"></a>
+
+### Linux x64
+
+Скачайте [AppImage](https://github.com/morganizwd/postforge-releases/releases/latest/download/PostForge-Linux-x64.AppImage) и [контрольную сумму](https://github.com/morganizwd/postforge-releases/releases/latest/download/PostForge-Linux-x64.AppImage.sha256) в одну папку. Откройте в ней терминал и выполните команды по порядку. Если проверка SHA-256 не прошла, скачайте оба файла заново.
+
+```bash
+sha256sum -c PostForge-Linux-x64.AppImage.sha256
+chmod +x PostForge-Linux-x64.AppImage
+./PostForge-Linux-x64.AppImage
+```
+
+Для AppImage нужны FUSE и разблокированная системная связка ключей с поддержкой Secret Service. Для обновления выберите «PostForge → Проверить обновления». Если FUSE недоступен, скачайте архив Linux Portable из раздела Releases, распакуйте его и запустите `./PostForge/PostForge`. Архив обновляется вручную.
 
 ### Как активировать ключ
 
@@ -138,7 +152,7 @@ Cookies — это данные, по которым сайт узнаёт, чт
 
 Прокси нужен, только если вы хотите, чтобы аккаунт подключался через другой сервер. Если таких настроек у вас нет, оставьте прямое подключение.
 
-Откройте **«Аккаунты» → «…» → «Прокси»** в строке нужного профиля. Укажите адрес и порт HTTP-прокси с поддержкой CONNECT. Если у прокси есть логин и пароль, заполните и эти поля. Нажмите **«Проверить подключение»**, сверьте показанный IP-адрес, сохраните настройки и заново откройте браузер аккаунта. При ошибке 407 проверьте логин и пароль прокси.
+Откройте **«Аккаунты» → «…» → «Прокси»** в строке нужного профиля. Выберите **HTTP (CONNECT)** или **SOCKS5**. SOCKS5 доступен с версии 0.1.13 на Windows и Linux. На Mac в версии 0.1.12 доступен HTTP (CONNECT). Укажите адрес без протокола и порт, который провайдер выдал для выбранного типа прокси. Если нужна авторизация, заполните логин и пароль. Нажмите **«Проверить подключение»**, сверьте показанный IP-адрес, сохраните настройки и заново откройте браузер аккаунта. При ошибке 407 проверьте логин и пароль прокси.
 
 </details>
 
